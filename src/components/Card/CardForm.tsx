@@ -8,7 +8,7 @@ import {
   TagsInput,
   Text,
 } from '@mantine/core';
-import type { ComboboxItem } from '@mantine/core';
+import type { ComboboxItem, TagsInputProps } from '@mantine/core';
 import type { Card, CardFormData } from '../../types';
 import { formatHashtag, validateHashtag } from '../../utils/cardUtils';
 import { TAG_MENU_OPTIONS } from '../../config/tagMenuOptions';
@@ -126,15 +126,23 @@ export const CardForm: React.FC<CardFormProps> = ({
   const tagSelectData = convertToTagsInputData(TAG_MENU_OPTIONS);
 
   // 自訂選項渲染,讓群組標題有不同的樣式
-  const renderSelectOption: typeof TagsInput.defaultProps.renderOption = ({ option }) => {
-    if (option.value.startsWith('__group__')) {
+  const renderSelectOption: NonNullable<TagsInputProps['renderOption']> = ({ option }) => {
+    // 支援字串或物件兩種 option 型別
+    const valueStr = typeof option === 'string' ? option : option.value;
+    const labelText = typeof option === 'string'
+      ? option
+      : 'label' in option && typeof option.label === 'string'
+        ? option.label
+        : option.value;
+
+    if (valueStr.startsWith('__group__')) {
       return (
         <Text fw={700} size="sm" c="dimmed" mt="xs">
-          {option.label}
+          {labelText}
         </Text>
       );
     }
-    return <Text>{option.label}</Text>;
+    return <Text>{labelText}</Text>;
   };
 
   return (
