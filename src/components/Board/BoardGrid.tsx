@@ -99,8 +99,14 @@ export const BoardGrid = memo<BoardGridProps>(({
 
       // 如果是該行的最後一個卡片,或是最後一張卡片
       if (cardPosition === gridColumns - 1 || index === cards.length - 1) {
-        // 如果還有下一行,在該行後面加入換行箭頭
+        // 如果還有下一行,在當前行加入換行箭頭
         const hasNextRow = index < cards.length - 1;
+
+        if (hasNextRow) {
+          currentRow.push(
+            <CardConnector key={`connector-wrap-${index}`} type="wrap" />
+          );
+        }
 
         // 將當前行包裝為一個 flex 容器
         rows.push(
@@ -113,14 +119,7 @@ export const BoardGrid = memo<BoardGridProps>(({
               width: '100%',
             }}
           >
-            <Box style={{ display: 'flex', alignItems: 'center', gap: `${gridSpacing}px`, flex: 1 }}>
-              {currentRow}
-            </Box>
-            {hasNextRow && (
-              <Box style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <CardConnector type="wrap" />
-              </Box>
-            )}
+            {currentRow}
           </Box>
         );
 
