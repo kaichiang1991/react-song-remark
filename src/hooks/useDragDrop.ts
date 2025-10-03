@@ -20,7 +20,7 @@ import type { Card as CardType } from '../types';
 
 export const useDragDrop = (
   cards: CardType[],
-  onMoveCard: (cardId: string, newPosition: { x: number; y: number }) => void
+  onReorderCards: (newCards: CardType[]) => void
 ) => {
   const [activeCard, setActiveCard] = useState<CardType | null>(null);
 
@@ -55,20 +55,9 @@ export const useDragDrop = (
 
     if (oldIndex !== -1 && newIndex !== -1) {
       const newCards = arrayMove(cards, oldIndex, newIndex);
-
-      newCards.forEach((card, index) => {
-        const gridColumns = 4;
-        const position = {
-          x: index % gridColumns,
-          y: Math.floor(index / gridColumns),
-        };
-
-        if (card.position.x !== position.x || card.position.y !== position.y) {
-          onMoveCard(card.id, position);
-        }
-      });
+      onReorderCards(newCards);
     }
-  }, [cards, onMoveCard]);
+  }, [cards, onReorderCards]);
 
   const cardIds = cards.map(card => card.id);
 

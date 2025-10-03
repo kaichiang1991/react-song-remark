@@ -29,6 +29,10 @@ export const useCards = () => {
     updateCardById(cardId, { position: newPosition });
   }, [updateCardById]);
 
+  const reorderCards = useCallback((newCardsOrder: Card[]) => {
+    setCards(newCardsOrder);
+  }, [setCards]);
+
   const findCard = useCallback((cardId: string) => {
     return cards.find(card => card.id === cardId);
   }, [cards]);
@@ -43,6 +47,7 @@ export const useCards = () => {
     updateCardById,
     deleteCard,
     moveCard,
+    reorderCards,
     findCard,
     clearAllCards,
   };

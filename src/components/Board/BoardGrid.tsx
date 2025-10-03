@@ -11,14 +11,14 @@ interface BoardGridProps {
   cards: CardType[];
   onEditCard: (card: CardType) => void;
   onDeleteCard: (cardId: string) => void;
-  onMoveCard: (cardId: string, newPosition: { x: number; y: number }) => void;
+  onReorderCards: (newCards: CardType[]) => void;
 }
 
 export const BoardGrid = memo<BoardGridProps>(({
   cards,
   onEditCard,
   onDeleteCard,
-  onMoveCard,
+  onReorderCards,
 }) => {
   const { width } = useViewportSize();
 
@@ -49,7 +49,7 @@ export const BoardGrid = memo<BoardGridProps>(({
     SortableContext,
     collisionDetection,
     strategy,
-  } = useDragDrop(cards, onMoveCard);
+  } = useDragDrop(cards, onReorderCards);
 
   return (
     <Box p={containerPadding}>

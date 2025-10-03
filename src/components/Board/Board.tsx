@@ -12,7 +12,7 @@ interface BoardProps {
 }
 
 export const Board: React.FC<BoardProps> = ({ title = '我的卡片看板' }) => {
-  const { cards, addCard, updateCardById, deleteCard, moveCard } = useCards();
+  const { cards, addCard, updateCardById, deleteCard, reorderCards } = useCards();
   const [formOpened, setFormOpened] = useState(false);
   const [editingCard, setEditingCard] = useState<CardType | undefined>();
 
@@ -144,7 +144,7 @@ export const Board: React.FC<BoardProps> = ({ title = '我的卡片看板' }) =>
             cards={cards}
             onEditCard={handleEditCard}
             onDeleteCard={handleDeleteCard}
-            onMoveCard={moveCard}
+            onReorderCards={reorderCards}
           />
         )}
 
