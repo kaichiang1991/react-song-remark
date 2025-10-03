@@ -38,9 +38,23 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
   };
 
   // 處理新增卡片
-  const handleAddCard = (boardId: string) => {
+  const handleAddCard = (boardId: string, presetSubject?: string) => {
     setCurrentBoardId(boardId);
     setEditingCard(undefined);
+
+    // 如果有預設主題,創建一個臨時的編輯卡片物件
+    if (presetSubject) {
+      const tempCard: CardType = {
+        id: '',
+        subject: presetSubject,
+        hashtags: [],
+        position: { x: 0, y: 0 },
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+      setEditingCard(tempCard);
+    }
+
     setCardFormOpened(true);
   };
 

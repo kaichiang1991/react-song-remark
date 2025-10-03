@@ -26,7 +26,7 @@ interface BoardContainerProps {
   onEditCard: (boardId: string, card: CardType) => void;
   onDeleteCard: (boardId: string, cardId: string) => void;
   onReorderCards: (boardId: string, newCards: CardType[]) => void;
-  onAddCard: (boardId: string) => void;
+  onAddCard: (boardId: string, presetSubject?: string) => void;
 }
 
 export const BoardContainer = memo<BoardContainerProps>(({
@@ -104,7 +104,7 @@ export const BoardContainer = memo<BoardContainerProps>(({
                 onEditCard={(card) => onEditCard(board.id, card)}
                 onDeleteCard={(cardId) => onDeleteCard(board.id, cardId)}
                 onReorderCards={(newCards) => onReorderCards(board.id, newCards)}
-                onAddCard={() => onAddCard(board.id)}
+                onAddCard={(presetSubject) => onAddCard(board.id, presetSubject)}
               />
             ))}
           </Box>

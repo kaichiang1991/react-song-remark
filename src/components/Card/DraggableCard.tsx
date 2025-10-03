@@ -32,6 +32,7 @@ export const DraggableCard = memo<DraggableCardProps>(({
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isSortableDragging ? 0.5 : 1,
+    minWidth: '8rem'
   };
 
   return (

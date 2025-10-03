@@ -1,6 +1,6 @@
 import { useMemo, memo, type ReactElement } from 'react';
-import { Box, Title, Button, Group, Paper } from '@mantine/core';
-import { IconPlus } from '@tabler/icons-react';
+import { Box, Title, Button, Group, Paper, Menu } from '@mantine/core';
+import { IconPlus, IconChevronDown } from '@tabler/icons-react';
 import { useViewportSize } from '@mantine/hooks';
 import { DraggableCard, Card } from '../Card';
 import { CardConnector } from './CardConnector';
@@ -8,6 +8,7 @@ import type { Card as CardType } from '../../types';
 import { calculateGridColumns } from '../../utils/gridUtils';
 import { GRID_CONFIG } from '../../utils/constants';
 import { useDragDrop } from '../../hooks/useDragDrop';
+import { SUBJECT_OPTIONS } from '../../config/cardOptions';
 
 interface BoardGridProps {
   boardId: string;
@@ -17,7 +18,7 @@ interface BoardGridProps {
   onEditCard: (card: CardType) => void;
   onDeleteCard: (cardId: string) => void;
   onReorderCards: (newCards: CardType[]) => void;
-  onAddCard: () => void;
+  onAddCard: (presetSubject?: string) => void;
   dragHandleProps?: Record<string, unknown>;
 }
 
@@ -151,13 +152,33 @@ export const BoardGrid = memo<BoardGridProps>(({
         >
           {title}
         </Title>
-        <Button
-          size="xs"
-          leftSection={<IconPlus size={16} />}
-          onClick={onAddCard}
+        <Menu
+          trigger="hover"
+          openDelay={500}
+          closeDelay={200}
+          position="bottom-end"
         >
-          新增卡片
-        </Button>
+          <Menu.Target>
+            <Button
+              size="xs"
+              leftSection={<IconPlus size={16} />}
+              rightSection={<IconChevronDown size={14} />}
+              onClick={() => onAddCard()}
+              title="新增卡片 | 長按或 hover 顯示快速選單"
+            >
+              新增卡片
+            </Button>
+          </Menu.Target>
+
+          <Menu.Dropdown>
+            <Menu.Label>快速新增</Menu.Label>
+            {SUBJECT_OPTIONS.map((subject) => (
+              <Menu.Item key={subject} onClick={() => onAddCard(subject)}>
+                {subject}
+              </Menu.Item>
+            ))}
+          </Menu.Dropdown>
+        </Menu>
       </Group>
 
       {/* 卡片網格 */}

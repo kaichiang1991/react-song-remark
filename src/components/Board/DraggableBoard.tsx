@@ -9,7 +9,7 @@ interface DraggableBoardProps {
   onEditCard: (card: CardType) => void;
   onDeleteCard: (cardId: string) => void;
   onReorderCards: (newCards: CardType[]) => void;
-  onAddCard: () => void;
+  onAddCard: (presetSubject?: string) => void;
 }
 
 export const DraggableBoard = memo<DraggableBoardProps>(({
