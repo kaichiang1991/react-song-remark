@@ -3,7 +3,7 @@ import type { Card } from '../types';
 export { getHashtagColor } from '../config/cardOptions';
 
 export const generateCardId = (): string => {
-  return `card-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+  return `card-${Date.now()}-${Math.random().toString(36).substring(2, 11)}`;
 };
 
 export const createCard = (subject: string, hashtags: string[]): Card => {

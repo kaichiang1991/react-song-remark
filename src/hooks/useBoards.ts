@@ -4,6 +4,7 @@ import { LOCAL_STORAGE_KEYS } from '../utils/constants';
 
 export function useBoards() {
   const [boards, setBoards] = useState<Board[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   // 從 localStorage 載入看板資料
   useEffect(() => {
@@ -27,20 +28,21 @@ export function useBoards() {
         console.error('Failed to parse boards from localStorage:', error);
       }
     }
+    setIsLoaded(true);
   }, []);
 
-  // 儲存看板資料到 localStorage
+  // 儲存看板資料到 localStorage (只在載入完成後才執行)
   useEffect(() => {
-    if (boards.length > 0 || localStorage.getItem(LOCAL_STORAGE_KEYS.BOARDS)) {
+    if (isLoaded) {
       localStorage.setItem(LOCAL_STORAGE_KEYS.BOARDS, JSON.stringify(boards));
     }
-  }, [boards]);
+  }, [boards, isLoaded]);
 
   // 新增看板
   const addBoard = (data: BoardFormData) => {
     setBoards(prev => {
       const newBoard: Board = {
-        id: `board-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+        id: `board-${Date.now()}-${Math.random().toString(36).substring(2, 11)}`,
         title: data.title,
         cards: [],
         createdAt: new Date(),
@@ -74,7 +76,7 @@ export function useBoards() {
   // 新增卡片到指定看板
   const addCardToBoard = (boardId: string, cardData: CardFormData) => {
     const newCard: Card = {
-      id: `card-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      id: `card-${Date.now()}-${Math.random().toString(36).substring(2, 11)}`,
       subject: cardData.subject,
       hashtags: cardData.hashtags,
       position: { x: 0, y: 0 },
@@ -148,6 +150,11 @@ export function useBoards() {
     );
   };
 
+  // 匯入看板資料
+  const importBoards = (importedBoards: Board[]) => {
+    setBoards(importedBoards);
+  };
+
   return {
     boards,
     addBoard,
@@ -158,5 +165,6 @@ export function useBoards() {
     updateCardInBoard,
     deleteCardFromBoard,
     reorderCardsInBoard,
+    importBoards,
   };
 }

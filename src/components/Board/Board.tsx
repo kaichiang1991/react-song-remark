@@ -1,12 +1,13 @@
-import React, { useState } from 'react';
-import { Box, Title, Text, Stack, Button } from '@mantine/core';
-import { IconPlus } from '@tabler/icons-react';
+import React, { useState, useRef } from 'react';
+import { Box, Title, Text, Stack, Button, Group } from '@mantine/core';
+import { IconPlus, IconDownload, IconUpload } from '@tabler/icons-react';
 import { CardForm } from '../Card';
 import { BoardForm } from './BoardForm';
 import { BoardContainer } from './BoardContainer';
 import { useBoards } from '../../hooks/useBoards';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import type { Card as CardType, CardFormData, BoardFormData } from '../../types';
+import { exportBoards, importBoards as importBoardsUtil } from '../../utils/dataExport';
 
 interface BoardProps {
   title?: string;
@@ -21,12 +22,14 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
     updateCardInBoard,
     deleteCardFromBoard,
     reorderCardsInBoard,
+    importBoards: importBoardsToHook,
   } = useBoards();
 
   const [cardFormOpened, setCardFormOpened] = useState(false);
   const [boardFormOpened, setBoardFormOpened] = useState(false);
   const [editingCard, setEditingCard] = useState<CardType | undefined>();
   const [currentBoardId, setCurrentBoardId] = useState<string>('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // 處理新增看板
   const handleAddBoard = () => {
@@ -93,6 +96,40 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
     setBoardFormOpened(false);
   };
 
+  // 處理匯出
+  const handleExport = () => {
+    exportBoards(boards);
+  };
+
+  // 處理匯入
+  const handleImportClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    try {
+      const importedBoards = await importBoardsUtil(file);
+      const confirmed = window.confirm(
+        `即將匯入 ${importedBoards.length} 個看板,這將會覆蓋目前的所有資料。確定要繼續嗎？`
+      );
+
+      if (confirmed) {
+        importBoardsToHook(importedBoards);
+        alert('匯入成功！');
+      }
+    } catch (error) {
+      alert(`匯入失敗: ${error instanceof Error ? error.message : '未知錯誤'}`);
+    }
+
+    // 清空 input 以允許重複選擇同一檔案
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
   // 鍵盤快捷鍵
   useKeyboardShortcuts({
     onAddCard: handleAddBoard,
@@ -109,14 +146,44 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
     <Box px="md" style={{ width: '100%', maxWidth: '100%' }}>
       <Stack gap="md">
         {/* Header */}
-        <Stack gap="xs" py="md">
-          <Title order={2} size="h1">
-            {title}
-          </Title>
-          <Text c="dimmed" size="sm">
-            {boards.length} 個看板，共 {boards.reduce((sum, board) => sum + board.cards.length, 0)} 張卡片
-          </Text>
-        </Stack>
+        <Group justify="space-between" py="md">
+          <Stack gap="xs">
+            <Title order={2} size="h1">
+              {title}
+            </Title>
+            <Text c="dimmed" size="sm">
+              {boards.length} 個看板，共 {boards.reduce((sum, board) => sum + board.cards.length, 0)} 張卡片
+            </Text>
+          </Stack>
+
+          {/* 匯入匯出按鈕 */}
+          <Group gap="sm">
+            <Button
+              variant="light"
+              leftSection={<IconUpload size={16} />}
+              onClick={handleImportClick}
+            >
+              匯入
+            </Button>
+
+            <Button
+              variant="light"
+              leftSection={<IconDownload size={16} />}
+              onClick={handleExport}
+            >
+              匯出
+            </Button>
+          </Group>
+
+          {/* 隱藏的檔案輸入 */}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json"
+            style={{ display: 'none' }}
+            onChange={handleFileChange}
+          />
+        </Group>
 
         {/* Board Content */}
         {isEmpty ? (
