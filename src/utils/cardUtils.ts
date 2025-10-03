@@ -33,7 +33,12 @@ export const formatHashtag = (tag: string): string => {
 
 export const validateHashtag = (tag: string): boolean => {
   const cleanTag = tag.trim();
-  return cleanTag.length > 1 && /^#?[^\s#]+$/.test(cleanTag);
+  // 允許字母、數字、中文、空格、連字號等常見字元
+  // 只禁止開頭的 # 號重複出現
+  if (cleanTag.length === 0) return false;
+
+  const withoutHash = cleanTag.startsWith('#') ? cleanTag.slice(1) : cleanTag;
+  return withoutHash.length > 0 && !withoutHash.includes('#');
 };
 
 export const sortCardsByDate = (cards: Card[], ascending = false): Card[] => {
