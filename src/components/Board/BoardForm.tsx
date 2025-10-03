@@ -5,7 +5,6 @@ import {
   Group,
   Button,
   Stack,
-  ColorInput,
 } from '@mantine/core';
 import type { Board, BoardFormData } from '../../types';
 
@@ -17,17 +16,6 @@ interface BoardFormProps {
   title?: string;
 }
 
-const DEFAULT_COLORS = [
-  '#e3f2fd', // 淺藍
-  '#f3e5f5', // 淺紫
-  '#e8f5e9', // 淺綠
-  '#fff3e0', // 淺橙
-  '#fce4ec', // 淺粉
-  '#f1f8e9', // 淺黃綠
-  '#e0f2f1', // 淺青
-  '#fff9c4', // 淺黃
-];
-
 export const BoardForm: React.FC<BoardFormProps> = ({
   opened,
   onClose,
@@ -37,7 +25,6 @@ export const BoardForm: React.FC<BoardFormProps> = ({
 }) => {
   const [formData, setFormData] = useState<BoardFormData>({
     title: '',
-    color: DEFAULT_COLORS[0],
   });
 
   const [errors, setErrors] = useState<{
@@ -48,12 +35,10 @@ export const BoardForm: React.FC<BoardFormProps> = ({
     if (initialData) {
       setFormData({
         title: initialData.title,
-        color: initialData.color,
       });
     } else {
       setFormData({
         title: '',
-        color: DEFAULT_COLORS[0],
       });
     }
     setErrors({});
@@ -79,7 +64,6 @@ export const BoardForm: React.FC<BoardFormProps> = ({
 
     const processedData: BoardFormData = {
       title: formData.title.trim(),
-      color: formData.color,
     };
 
     onSubmit(processedData);
@@ -108,15 +92,6 @@ export const BoardForm: React.FC<BoardFormProps> = ({
             error={errors.title}
             required
             data-autofocus
-          />
-
-          <ColorInput
-            label="看板底色"
-            placeholder="選擇看板底色"
-            value={formData.color}
-            onChange={color => setFormData(prev => ({ ...prev, color }))}
-            swatches={DEFAULT_COLORS}
-            format="hex"
           />
 
           <Group justify="flex-end" mt="md">

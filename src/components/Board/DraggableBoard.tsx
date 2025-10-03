@@ -3,9 +3,11 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { BoardGrid } from './BoardGrid';
 import type { Board, Card as CardType } from '../../types';
+import { getBoardColor } from '../../utils/constants';
 
 interface DraggableBoardProps {
   board: Board;
+  boardIndex: number;
   onEditCard: (card: CardType) => void;
   onDeleteCard: (cardId: string) => void;
   onReorderCards: (newCards: CardType[]) => void;
@@ -14,6 +16,7 @@ interface DraggableBoardProps {
 
 export const DraggableBoard = memo<DraggableBoardProps>(({
   board,
+  boardIndex,
   onEditCard,
   onDeleteCard,
   onReorderCards,
@@ -39,7 +42,7 @@ export const DraggableBoard = memo<DraggableBoardProps>(({
       <BoardGrid
         boardId={board.id}
         title={board.title}
-        color={board.color}
+        color={getBoardColor(boardIndex)}
         cards={board.cards}
         onEditCard={onEditCard}
         onDeleteCard={onDeleteCard}

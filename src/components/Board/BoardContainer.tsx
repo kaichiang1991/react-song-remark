@@ -97,10 +97,11 @@ export const BoardContainer = memo<BoardContainerProps>(({
               width: '100%',
             }}
           >
-            {boards.map(board => (
+            {boards.map((board, index) => (
               <DraggableBoard
                 key={board.id}
                 board={board}
+                boardIndex={index}
                 onEditCard={(card) => onEditCard(board.id, card)}
                 onDeleteCard={(cardId) => onDeleteCard(board.id, cardId)}
                 onReorderCards={(newCards) => onReorderCards(board.id, newCards)}

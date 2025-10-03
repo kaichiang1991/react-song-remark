@@ -38,16 +38,16 @@ export function useBoards() {
 
   // 新增看板
   const addBoard = (data: BoardFormData) => {
-    const newBoard: Board = {
-      id: `board-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-      title: data.title,
-      color: data.color,
-      cards: [],
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-
-    setBoards(prev => [...prev, newBoard]);
+    setBoards(prev => {
+      const newBoard: Board = {
+        id: `board-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+        title: data.title,
+        cards: [],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+      return [...prev, newBoard];
+    });
   };
 
   // 更新看板
@@ -66,7 +66,7 @@ export function useBoards() {
     setBoards(prev => prev.filter(board => board.id !== boardId));
   };
 
-  // 重新排序看板
+  // 重新排序看板(不需要更新顏色,顏色由 BoardGrid 根據 index 動態決定)
   const reorderBoards = (newBoards: Board[]) => {
     setBoards(newBoards);
   };

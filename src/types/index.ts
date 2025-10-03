@@ -13,7 +13,6 @@ export interface Card {
 export interface Board {
   id: string;
   title: string;
-  color: string;
   cards: Card[];
   createdAt: Date;
   updatedAt: Date;
@@ -24,7 +23,7 @@ export interface BoardState {
   selectedCard?: string;
 }
 
-export type BoardFormData = Pick<Board, 'title' | 'color'>;
+export type BoardFormData = Pick<Board, 'title'>;
 
 export type CardFormData = Pick<Card, 'subject' | 'hashtags'>;
 

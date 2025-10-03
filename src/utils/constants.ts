@@ -41,3 +41,18 @@ export const ANIMATION_DURATION = {
   NORMAL: 300,
   SLOW: 500,
 } as const;
+
+export const BOARD_COLORS = [
+  '#e3f2fd', // 淺藍
+  '#f3e5f5', // 淺紫
+  '#e8f5e9', // 淺綠
+  '#fff3e0', // 淺橙
+  '#fce4ec', // 淺粉
+  '#f1f8e9', // 淺黃綠
+  '#e0f2f1', // 淺青
+  '#fff9c4', // 淺黃
+] as const;
+
+export const getBoardColor = (index: number): string => {
+  return BOARD_COLORS[index % BOARD_COLORS.length];
+};
