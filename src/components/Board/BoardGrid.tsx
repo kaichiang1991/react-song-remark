@@ -1,7 +1,8 @@
-import { useMemo, memo } from 'react';
-import { SimpleGrid, Box } from '@mantine/core';
+import { useMemo, memo, type ReactElement } from 'react';
+import { Box } from '@mantine/core';
 import { useViewportSize } from '@mantine/hooks';
 import { DraggableCard, Card } from '../Card';
+import { CardConnector } from './CardConnector';
 import type { Card as CardType } from '../../types';
 import { calculateGridColumns } from '../../utils/gridUtils';
 import { GRID_CONFIG } from '../../utils/constants';
@@ -27,9 +28,16 @@ export const BoardGrid = memo<BoardGridProps>(({
   }, [width]);
 
   const gridSpacing = useMemo(() => {
-    if (width < 768) return 'md'; // Mobile
-    if (width < 1024) return 'lg'; // Tablet
-    return 'xl'; // Desktop
+    if (width < 768) return 16; // Mobile
+    if (width < 1024) return 20; // Tablet
+    return 24; // Desktop
+  }, [width]);
+
+  // 卡片行之間的垂直間距
+  const rowSpacing = useMemo(() => {
+    if (width < 768) return 24; // Mobile
+    if (width < 1024) return 32; // Tablet
+    return 40; // Desktop
   }, [width]);
 
   const containerPadding = useMemo(() => {
@@ -51,6 +59,67 @@ export const BoardGrid = memo<BoardGridProps>(({
     strategy,
   } = useDragDrop(cards, onReorderCards);
 
+  // 將卡片分組為每行,並在行與行之間、卡片與卡片之間加入連接器
+  const renderCardsWithConnectors = useMemo(() => {
+    const rows: ReactElement[] = [];
+    let currentRow: ReactElement[] = [];
+
+    cards.forEach((card, index) => {
+      // 判斷當前卡片在哪一行
+      const cardPosition = index % gridColumns;
+
+      // 如果不是該行的第一個卡片,加入水平箭頭
+      if (cardPosition > 0) {
+        currentRow.push(
+          <CardConnector key={`connector-h-${index}`} type="horizontal" />
+        );
+      }
+
+      // 加入卡片
+      currentRow.push(
+        <DraggableCard
+          key={card.id}
+          card={card}
+          onEdit={onEditCard}
+          onDelete={onDeleteCard}
+        />
+      );
+
+      // 如果是該行的最後一個卡片,或是最後一張卡片
+      if (cardPosition === gridColumns - 1 || index === cards.length - 1) {
+        // 如果還有下一行,在該行後面加入換行箭頭
+        const hasNextRow = index < cards.length - 1;
+
+        // 將當前行包裝為一個 flex 容器
+        rows.push(
+          <Box
+            key={`row-${Math.floor(index / gridColumns)}`}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: `${gridSpacing}px`,
+              width: '100%',
+            }}
+          >
+            <Box style={{ display: 'flex', alignItems: 'center', gap: `${gridSpacing}px`, flex: 1 }}>
+              {currentRow}
+            </Box>
+            {hasNextRow && (
+              <Box style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <CardConnector type="wrap" />
+              </Box>
+            )}
+          </Box>
+        );
+
+        // 重置當前行
+        currentRow = [];
+      }
+    });
+
+    return rows;
+  }, [cards, gridColumns, gridSpacing, onEditCard, onDeleteCard]);
+
   return (
     <Box p={containerPadding}>
       <DndContext
@@ -60,22 +129,16 @@ export const BoardGrid = memo<BoardGridProps>(({
         onDragEnd={handleDragEnd}
       >
         <SortableContext items={cardIds} strategy={strategy}>
-          <SimpleGrid
-            cols={gridColumns}
-            spacing={gridSpacing}
+          <Box
             style={{
-              alignItems: 'start',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: `${rowSpacing}px`,
+              width: '100%',
             }}
           >
-            {cards.map(card => (
-              <DraggableCard
-                key={card.id}
-                card={card}
-                onEdit={onEditCard}
-                onDelete={onDeleteCard}
-              />
-            ))}
-          </SimpleGrid>
+            {renderCardsWithConnectors}
+          </Box>
         </SortableContext>
 
         <DragOverlay>
