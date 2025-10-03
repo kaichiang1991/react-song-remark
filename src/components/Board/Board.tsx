@@ -6,6 +6,7 @@ import { useCards } from '../../hooks/useCards';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
 import type { Card as CardType, CardFormData } from '../../types';
 import { BoardGrid } from './BoardGrid';
+import { SUBJECT_OPTIONS } from '../../config/cardOptions';
 
 interface BoardProps {
   title?: string;
@@ -108,15 +109,11 @@ export const Board: React.FC<BoardProps> = ({ title = '我的卡片看板' }) =>
 
             <Menu.Dropdown>
               <Menu.Label>快速新增</Menu.Label>
-              <Menu.Item onClick={() => handleAddCard('前奏 Intro')}>
-                前奏 Intro
-              </Menu.Item>
-              <Menu.Item onClick={() => handleAddCard('主歌 Verse')}>
-                主歌 Verse
-              </Menu.Item>
-              <Menu.Item onClick={() => handleAddCard('副歌 Chorus')}>
-                副歌 Chorus
-              </Menu.Item>
+              {SUBJECT_OPTIONS.map((subject) => (
+                <Menu.Item key={subject} onClick={() => handleAddCard(subject)}>
+                  {subject}
+                </Menu.Item>
+              ))}
             </Menu.Dropdown>
           </Menu>
         </Group>
@@ -132,7 +129,7 @@ export const Board: React.FC<BoardProps> = ({ title = '我的卡片看板' }) =>
             </Text>
             <Button
               leftSection={<IconPlus size={16} />}
-              onClick={handleAddCard}
+              onClick={() => handleAddCard()}
               variant="light"
               size="lg"
             >

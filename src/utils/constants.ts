@@ -1,37 +1,10 @@
-export const DEFAULT_SUBJECTS = [
-  '工作任務',
-  '個人計畫',
-  '學習筆記',
-  '購物清單',
-  '會議記錄',
-  '靈感想法',
-  '待辦事項',
-  '專案規劃',
-] as const;
-
-export const DEFAULT_HASHTAGS = [
-  '#緊急',
-  '#重要',
-  '#待確認',
-  '#進行中',
-  '#已完成',
-  '#暫停',
-  '#想法',
-  '#購買',
-  '#學習',
-  '#工作',
-] as const;
-
-export const HASHTAG_COLORS = [
-  '#339af0', // 藍色
-  '#40c057', // 綠色
-  '#fd7e14', // 橙色
-  '#e64980', // 粉色
-  '#9775fa', // 紫色
-  '#20c997', // 青色
-  '#ffd43b', // 黃色
-  '#ff6b6b', // 紅色
-] as const;
+// 從獨立配置檔案匯入選項
+// 可以在 src/config/cardOptions.ts 中修改這些選項
+export {
+  SUBJECT_OPTIONS as DEFAULT_SUBJECTS,
+  HASHTAG_OPTIONS as DEFAULT_HASHTAGS,
+  HASHTAG_COLORS,
+} from '../config/cardOptions';
 
 export const GRID_CONFIG = {
   GAP: 16,

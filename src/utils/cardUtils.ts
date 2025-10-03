@@ -1,5 +1,6 @@
 import type { Card } from '../types';
-import { HASHTAG_COLORS } from './constants';
+// 改用配置檔案中的函數
+export { getHashtagColor } from '../config/cardOptions';
 
 export const generateCardId = (): string => {
   return `card-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
@@ -23,15 +24,6 @@ export const updateCard = (card: Card, updates: Partial<Card>): Card => {
     ...updates,
     updatedAt: new Date(),
   };
-};
-
-export const getHashtagColor = (tagText: string): string => {
-  const hash = tagText.split('').reduce((acc, char) => {
-    return char.charCodeAt(0) + ((acc << 5) - acc);
-  }, 0);
-
-  const colorIndex = Math.abs(hash) % HASHTAG_COLORS.length;
-  return HASHTAG_COLORS[colorIndex];
 };
 
 export const formatHashtag = (tag: string): string => {
