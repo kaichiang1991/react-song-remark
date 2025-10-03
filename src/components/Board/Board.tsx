@@ -1,159 +1,156 @@
 import React, { useState } from 'react';
-import { Container, Group, Button, Title, Text, Stack, Kbd, Menu } from '@mantine/core';
-import { IconPlus, IconChevronDown } from '@tabler/icons-react';
+import { Box, Title, Text, Stack, Button } from '@mantine/core';
+import { IconPlus } from '@tabler/icons-react';
 import { CardForm } from '../Card';
-import { useCards } from '../../hooks/useCards';
+import { BoardForm } from './BoardForm';
+import { BoardContainer } from './BoardContainer';
+import { useBoards } from '../../hooks/useBoards';
 import { useKeyboardShortcuts } from '../../hooks/useKeyboardShortcuts';
-import type { Card as CardType, CardFormData } from '../../types';
-import { BoardGrid } from './BoardGrid';
-import { SUBJECT_OPTIONS } from '../../config/cardOptions';
+import type { Card as CardType, CardFormData, BoardFormData } from '../../types';
 
 interface BoardProps {
   title?: string;
 }
 
-export const Board: React.FC<BoardProps> = ({ title = '我的卡片看板' }) => {
-  const { cards, addCard, updateCardById, deleteCard, reorderCards } = useCards();
-  const [formOpened, setFormOpened] = useState(false);
+export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) => {
+  const {
+    boards,
+    addBoard,
+    reorderBoards,
+    addCardToBoard,
+    updateCardInBoard,
+    deleteCardFromBoard,
+    reorderCardsInBoard,
+  } = useBoards();
+
+  const [cardFormOpened, setCardFormOpened] = useState(false);
+  const [boardFormOpened, setBoardFormOpened] = useState(false);
   const [editingCard, setEditingCard] = useState<CardType | undefined>();
+  const [currentBoardId, setCurrentBoardId] = useState<string>('');
 
-  const handleAddCard = (presetSubject?: string) => {
+  // 處理新增看板
+  const handleAddBoard = () => {
+    setBoardFormOpened(true);
+  };
+
+  const handleBoardFormSubmit = (data: BoardFormData) => {
+    addBoard(data);
+  };
+
+  // 處理新增卡片
+  const handleAddCard = (boardId: string) => {
+    setCurrentBoardId(boardId);
     setEditingCard(undefined);
-    // 如果有預設主題，創建一個臨時的編輯卡片物件
-    if (presetSubject) {
-      const tempCard: CardType = {
-        id: '',
-        subject: presetSubject,
-        hashtags: [],
-        position: { x: 0, y: 0 },
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      };
-      setEditingCard(tempCard);
-    }
-    setFormOpened(true);
+    setCardFormOpened(true);
   };
 
-  const handleEditCard = (card: CardType) => {
+  // 處理編輯卡片
+  const handleEditCard = (boardId: string, card: CardType) => {
+    setCurrentBoardId(boardId);
     setEditingCard(card);
-    setFormOpened(true);
+    setCardFormOpened(true);
   };
 
-  const handleFormSubmit = (data: CardFormData) => {
-    // 如果 editingCard 存在且有 id，表示是編輯現有卡片
+  const handleCardFormSubmit = (data: CardFormData) => {
     if (editingCard && editingCard.id) {
-      updateCardById(editingCard.id, {
-        subject: data.subject,
-        hashtags: data.hashtags,
-      });
+      // 編輯現有卡片
+      updateCardInBoard(currentBoardId, editingCard.id, data);
     } else {
-      // 否則是新增卡片
-      addCard(data);
+      // 新增卡片
+      addCardToBoard(currentBoardId, data);
     }
   };
 
-  const handleDeleteCard = (cardId: string) => {
+  // 處理刪除卡片
+  const handleDeleteCard = (boardId: string, cardId: string) => {
     const confirmed = window.confirm('確定要刪除這張卡片嗎？');
     if (confirmed) {
-      deleteCard(cardId);
+      deleteCardFromBoard(boardId, cardId);
     }
   };
 
-  const handleCloseForm = () => {
-    setFormOpened(false);
+  const handleCloseCardForm = () => {
+    setCardFormOpened(false);
     setEditingCard(undefined);
+    setCurrentBoardId('');
+  };
+
+  const handleCloseBoardForm = () => {
+    setBoardFormOpened(false);
   };
 
   // 鍵盤快捷鍵
   useKeyboardShortcuts({
-    onAddCard: handleAddCard,
-    onEscape: handleCloseForm,
+    onAddCard: handleAddBoard,
+    onEscape: () => {
+      handleCloseCardForm();
+      handleCloseBoardForm();
+    },
     disabled: false,
   });
 
-  const isEmpty = cards.length === 0;
+  const isEmpty = boards.length === 0;
 
   return (
-    <Container size="xl" px="md">
+    <Box px="md" style={{ width: '100%', maxWidth: '100%' }}>
       <Stack gap="md">
         {/* Header */}
-        <Group justify="space-between" align="center" py="md">
-          <div>
-            <Title order={2} size="h1">
-              {title}
-            </Title>
-            <Text c="dimmed" size="sm">
-              {cards.length} 張卡片
-            </Text>
-          </div>
-          <Menu
-            trigger="hover"
-            openDelay={500}
-            closeDelay={200}
-            position="bottom-end"
-          >
-            <Menu.Target>
-              <Button
-                leftSection={<IconPlus size={16} />}
-                rightSection={<IconChevronDown size={14} />}
-                onClick={() => handleAddCard()}
-                size="md"
-                title="新增卡片 (Ctrl+N) | 長按或 hover 顯示快速選單"
-              >
-                新增卡片
-                <Text size="xs" c="dimmed" ml="xs">
-                  <Kbd size="xs">Ctrl+N</Kbd>
-                </Text>
-              </Button>
-            </Menu.Target>
-
-            <Menu.Dropdown>
-              <Menu.Label>快速新增</Menu.Label>
-              {SUBJECT_OPTIONS.map((subject) => (
-                <Menu.Item key={subject} onClick={() => handleAddCard(subject)}>
-                  {subject}
-                </Menu.Item>
-              ))}
-            </Menu.Dropdown>
-          </Menu>
-        </Group>
+        <Stack gap="xs" py="md">
+          <Title order={2} size="h1">
+            {title}
+          </Title>
+          <Text c="dimmed" size="sm">
+            {boards.length} 個看板，共 {boards.reduce((sum, board) => sum + board.cards.length, 0)} 張卡片
+          </Text>
+        </Stack>
 
         {/* Board Content */}
         {isEmpty ? (
           <Stack align="center" gap="md" py="xl">
             <Text size="lg" c="dimmed" ta="center">
-              還沒有任何卡片
+              還沒有任何看板
             </Text>
             <Text size="sm" c="dimmed" ta="center">
-              點擊上方的「新增卡片」按鈕來建立第一張卡片
+              點擊下方的「新增看板」按鈕來建立第一個看板
             </Text>
             <Button
               leftSection={<IconPlus size={16} />}
-              onClick={() => handleAddCard()}
+              onClick={handleAddBoard}
               variant="light"
               size="lg"
             >
-              建立第一張卡片
+              建立第一個看板
             </Button>
           </Stack>
         ) : (
-          <BoardGrid
-            cards={cards}
+          <BoardContainer
+            boards={boards}
+            onReorderBoards={reorderBoards}
+            onAddBoard={handleAddBoard}
             onEditCard={handleEditCard}
             onDeleteCard={handleDeleteCard}
-            onReorderCards={reorderCards}
+            onReorderCards={reorderCardsInBoard}
+            onAddCard={handleAddCard}
           />
         )}
 
         {/* Card Form Modal */}
         <CardForm
-          opened={formOpened}
-          onClose={handleCloseForm}
-          onSubmit={handleFormSubmit}
+          opened={cardFormOpened}
+          onClose={handleCloseCardForm}
+          onSubmit={handleCardFormSubmit}
           initialData={editingCard}
           title={editingCard ? '編輯卡片' : '新增卡片'}
         />
+
+        {/* Board Form Modal */}
+        <BoardForm
+          opened={boardFormOpened}
+          onClose={handleCloseBoardForm}
+          onSubmit={handleBoardFormSubmit}
+          title="新增看板"
+        />
       </Stack>
-    </Container>
+    </Box>
   );
 };

@@ -10,14 +10,21 @@ export interface Card {
   updatedAt: Date;
 }
 
-export interface BoardState {
+export interface Board {
+  id: string;
+  title: string;
+  color: string;
   cards: Card[];
-  gridSize: {
-    columns: number;
-    rows: number;
-  };
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface BoardState {
+  boards: Board[];
   selectedCard?: string;
 }
+
+export type BoardFormData = Pick<Board, 'title' | 'color'>;
 
 export type CardFormData = Pick<Card, 'subject' | 'hashtags'>;
 

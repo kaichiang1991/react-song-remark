@@ -30,6 +30,7 @@ export const BREAKPOINTS = {
 
 export const LOCAL_STORAGE_KEYS = {
   CARDS: 'trello-cards',
+  BOARDS: 'trello-boards',
   SETTINGS: 'trello-settings',
   CUSTOM_SUBJECTS: 'trello-custom-subjects',
   CUSTOM_HASHTAGS: 'trello-custom-hashtags',

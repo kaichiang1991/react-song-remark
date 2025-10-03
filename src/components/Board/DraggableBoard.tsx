@@ -1,0 +1,54 @@
+import { memo } from 'react';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { BoardGrid } from './BoardGrid';
+import type { Board, Card as CardType } from '../../types';
+
+interface DraggableBoardProps {
+  board: Board;
+  onEditCard: (card: CardType) => void;
+  onDeleteCard: (cardId: string) => void;
+  onReorderCards: (newCards: CardType[]) => void;
+  onAddCard: () => void;
+}
+
+export const DraggableBoard = memo<DraggableBoardProps>(({
+  board,
+  onEditCard,
+  onDeleteCard,
+  onReorderCards,
+  onAddCard,
+}) => {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: board.id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+  };
+
+  return (
+    <div ref={setNodeRef} style={style} {...attributes}>
+      <BoardGrid
+        boardId={board.id}
+        title={board.title}
+        color={board.color}
+        cards={board.cards}
+        onEditCard={onEditCard}
+        onDeleteCard={onDeleteCard}
+        onReorderCards={onReorderCards}
+        onAddCard={onAddCard}
+        dragHandleProps={listeners}
+      />
+    </div>
+  );
+});
+
+DraggableBoard.displayName = 'DraggableBoard';

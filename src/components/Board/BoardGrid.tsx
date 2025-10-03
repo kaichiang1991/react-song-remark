@@ -1,5 +1,6 @@
 import { useMemo, memo, type ReactElement } from 'react';
-import { Box } from '@mantine/core';
+import { Box, Title, Button, Group, Paper } from '@mantine/core';
+import { IconPlus } from '@tabler/icons-react';
 import { useViewportSize } from '@mantine/hooks';
 import { DraggableCard, Card } from '../Card';
 import { CardConnector } from './CardConnector';
@@ -9,17 +10,27 @@ import { GRID_CONFIG } from '../../utils/constants';
 import { useDragDrop } from '../../hooks/useDragDrop';
 
 interface BoardGridProps {
+  boardId: string;
+  title: string;
+  color: string;
   cards: CardType[];
   onEditCard: (card: CardType) => void;
   onDeleteCard: (cardId: string) => void;
   onReorderCards: (newCards: CardType[]) => void;
+  onAddCard: () => void;
+  dragHandleProps?: Record<string, unknown>;
 }
 
 export const BoardGrid = memo<BoardGridProps>(({
+  boardId: _boardId,
+  title,
+  color,
   cards,
   onEditCard,
   onDeleteCard,
   onReorderCards,
+  onAddCard,
+  dragHandleProps,
 }) => {
   const { width } = useViewportSize();
 
@@ -121,36 +132,66 @@ export const BoardGrid = memo<BoardGridProps>(({
   }, [cards, gridColumns, gridSpacing, onEditCard, onDeleteCard]);
 
   return (
-    <Box p={containerPadding}>
-      <DndContext
-        sensors={sensors}
-        collisionDetection={collisionDetection}
-        onDragStart={handleDragStart}
-        onDragEnd={handleDragEnd}
-      >
-        <SortableContext items={cardIds} strategy={strategy}>
-          <Box
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: `${rowSpacing}px`,
-              width: '100%',
-            }}
-          >
-            {renderCardsWithConnectors}
-          </Box>
-        </SortableContext>
+    <Paper
+      shadow="sm"
+      radius="md"
+      p="md"
+      style={{
+        backgroundColor: color,
+        width: '100%',
+      }}
+    >
+      {/* 看板標題和新增按鈕 */}
+      <Group justify="space-between" mb="md">
+        <Title
+          order={3}
+          size="h4"
+          style={{ cursor: dragHandleProps ? 'grab' : 'default' }}
+          {...dragHandleProps}
+        >
+          {title}
+        </Title>
+        <Button
+          size="xs"
+          leftSection={<IconPlus size={16} />}
+          onClick={onAddCard}
+        >
+          新增卡片
+        </Button>
+      </Group>
 
-        <DragOverlay>
-          {activeCard ? (
-            <Card
-              card={activeCard}
-              isDragging={true}
-            />
-          ) : null}
-        </DragOverlay>
-      </DndContext>
-    </Box>
+      {/* 卡片網格 */}
+      <Box p={containerPadding}>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={collisionDetection}
+          onDragStart={handleDragStart}
+          onDragEnd={handleDragEnd}
+        >
+          <SortableContext items={cardIds} strategy={strategy}>
+            <Box
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: `${rowSpacing}px`,
+                width: '100%',
+              }}
+            >
+              {renderCardsWithConnectors}
+            </Box>
+          </SortableContext>
+
+          <DragOverlay>
+            {activeCard ? (
+              <Card
+                card={activeCard}
+                isDragging={true}
+              />
+            ) : null}
+          </DragOverlay>
+        </DndContext>
+      </Box>
+    </Paper>
   );
 });
 
