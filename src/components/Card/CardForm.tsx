@@ -6,10 +6,13 @@ import {
   Button,
   Stack,
   TagsInput,
+  Text,
 } from '@mantine/core';
+import type { ComboboxItem } from '@mantine/core';
 import type { Card, CardFormData } from '../../types';
-import { DEFAULT_HASHTAGS } from '../../utils/constants';
 import { formatHashtag, validateHashtag } from '../../utils/cardUtils';
+import { TAG_MENU_OPTIONS } from '../../config/tagMenuOptions';
+import type { TagMenuItem } from '../../config/tagMenuOptions';
 
 interface CardFormProps {
   opened: boolean;
@@ -90,8 +93,49 @@ export const CardForm: React.FC<CardFormProps> = ({
     }));
   };
 
-  // TagsInput 使用簡單的字串陣列即可
-  const defaultHashtagOptions = [...DEFAULT_HASHTAGS];
+  // 將巢狀選單轉換為帶有群組標記的選項
+  const convertToTagsInputData = (items: TagMenuItem[]): ComboboxItem[] => {
+    const result: ComboboxItem[] = [];
+
+    items.forEach(item => {
+      if (item.children) {
+        // 加入群組標題(僅用於顯示)
+        result.push({
+          value: `__group__${item.label}`,
+          label: item.label,
+          disabled: true,
+        });
+        // 加入子選項,顯示格式為 ${groupName}-${tagName}
+        item.children.forEach(child => {
+          result.push({
+            value: child.value,
+            label: `  ${item.label}-${child.label}`,
+          });
+        });
+      } else {
+        result.push({
+          value: item.value,
+          label: item.label,
+        });
+      }
+    });
+
+    return result;
+  };
+
+  const tagSelectData = convertToTagsInputData(TAG_MENU_OPTIONS);
+
+  // 自訂選項渲染,讓群組標題有不同的樣式
+  const renderSelectOption: typeof TagsInput.defaultProps.renderOption = ({ option }) => {
+    if (option.value.startsWith('__group__')) {
+      return (
+        <Text fw={700} size="sm" c="dimmed" mt="xs">
+          {option.label}
+        </Text>
+      );
+    }
+    return <Text>{option.label}</Text>;
+  };
 
   return (
     <Modal
@@ -126,24 +170,23 @@ export const CardForm: React.FC<CardFormProps> = ({
             data-autofocus
           />
 
-          <div>
-            <TagsInput
-              label="標籤"
-              placeholder="選擇預設標籤或輸入新標籤後按 Enter"
-              data={defaultHashtagOptions}
-              value={formData.hashtags}
-              onChange={handleHashtagChange}
-              maxTags={10}
-              error={errors.hashtags}
-              splitChars={[',', ' ', '|']}
-              clearable
-              description="最多可新增 10 個標籤。可從下拉選單選擇或自行輸入"
-              comboboxProps={{
-                zIndex: 1001,
-                withinPortal: true,
-              }}
-            />
-          </div>
+          <TagsInput
+            label="標籤"
+            placeholder="從分類選單中選擇或輸入新標籤後按 Enter"
+            data={tagSelectData}
+            value={formData.hashtags}
+            onChange={handleHashtagChange}
+            maxTags={10}
+            error={errors.hashtags}
+            splitChars={[',', ' ', '|']}
+            clearable
+            renderOption={renderSelectOption}
+            description="最多可新增 10 個標籤。可從分類選單選擇或自行輸入"
+            comboboxProps={{
+              zIndex: 1001,
+              withinPortal: true,
+            }}
+          />
 
           <Group justify="flex-end" mt="md">
             <Button variant="subtle" onClick={onClose}>

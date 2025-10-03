@@ -21,10 +21,6 @@ export const SUBJECT_OPTIONS = [
  * 可以在這裡新增或修改您常用的標籤
  */
 export const HASHTAG_OPTIONS = [
-  '#進行中',
-  '#已完成',
-  '#待修改',
-  '#靈感',
   '#重要',
   '#緊急',
   '#吉他',

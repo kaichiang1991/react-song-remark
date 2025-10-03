@@ -94,22 +94,6 @@ export const Card = memo<CardProps>(({
           ))}
         </Group>
       )}
-
-      <Text
-        size="xs"
-        c="dimmed"
-        style={{
-          position: 'absolute',
-          bottom: 8,
-          right: 8,
-          fontSize: '10px',
-        }}
-      >
-        {new Date(card.createdAt).toLocaleDateString('zh-TW', {
-          month: 'short',
-          day: 'numeric',
-        })}
-      </Text>
     </Paper>
   );
 });
