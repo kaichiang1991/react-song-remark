@@ -1,0 +1,1 @@
+- 修改程式的過程中不要進行 npm run build, 而是在每次修改完畢之後執行 npm run lint:ox && npm run typecheck

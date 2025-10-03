@@ -1,0 +1,243 @@
+/* 響應式設計樣式 */
+
+/* 基礎變數 */
+:root {
+  --card-min-width: 250px;
+  --card-max-width: 300px;
+  --grid-gap-xs: 16px;
+  --grid-gap-sm: 16px;
+  --grid-gap-md: 24px;
+  --grid-gap-lg: 32px;
+  --grid-gap-xl: 32px;
+
+  --container-padding-xs: 16px;
+  --container-padding-sm: 16px;
+  --container-padding-md: 24px;
+  --container-padding-lg: 32px;
+  --container-padding-xl: 48px;
+}
+
+/* iPhone (320px - 767px) */
+@media (max-width: 767px) {
+  /* 單欄或雙欄佈局 */
+  .board-grid {
+    padding: var(--container-padding-xs);
+  }
+
+  /* 卡片樣式 */
+  .card {
+    min-height: 140px;
+    padding: 20px;
+    font-size: 14px;
+  }
+
+  /* 按鈕優化 */
+  .btn-primary {
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 16px;
+  }
+
+  /* 標題和文字 */
+  .board-title {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .board-subtitle {
+    font-size: 14px;
+  }
+
+  /* 表單優化 */
+  .form-input {
+    min-height: 48px;
+    font-size: 16px; /* 防止 iOS 縮放 */
+  }
+
+  /* 底部安全區域 */
+  .board-container {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* iPhone Plus/Max (414px+) */
+@media (min-width: 414px) and (max-width: 767px) {
+  .board-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* iPad 直向 (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .board-grid {
+    padding: var(--container-padding-md);
+  }
+
+  .card {
+    min-height: 120px;
+    padding: 16px;
+    font-size: 14px;
+  }
+
+  .btn-primary {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  .board-title {
+    font-size: 28px;
+  }
+
+  .board-subtitle {
+    font-size: 14px;
+  }
+
+  /* 三欄佈局 */
+  .board-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* iPad 橫向和小桌面 (1024px - 1199px) */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .board-grid {
+    padding: var(--container-padding-lg);
+  }
+
+  .card {
+    min-height: 100px;
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .btn-primary {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .board-title {
+    font-size: 32px;
+  }
+
+  /* 四欄佈局 */
+  .board-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 大桌面 (1200px+) */
+@media (min-width: 1200px) {
+  .board-grid {
+    padding: var(--container-padding-xl);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .card {
+    min-height: 100px;
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .btn-primary {
+    min-height: 36px;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .board-title {
+    font-size: 36px;
+  }
+
+  /* 自適應欄數，最多 6 欄 */
+  .board-grid {
+    grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
+  }
+}
+
+/* 觸控設備優化 */
+@media (hover: none) and (pointer: coarse) {
+  /* 增加觸控區域 */
+  .card {
+    min-height: 140px;
+  }
+
+  .btn-primary, .btn-secondary {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* 拖拽提示 */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    background: #ddd;
+    border-radius: 2px;
+  }
+}
+
+/* 高密度顯示器 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .card {
+    border-width: 0.5px;
+  }
+
+  .hashtag {
+    border-width: 0.5px;
+  }
+}
+
+/* 暗色模式支援 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card-bg: #2d2d2d;
+    --card-border: #444;
+    --text-primary: #fff;
+    --text-secondary: #ccc;
+  }
+}
+
+/* 減少動畫偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .btn-primary,
+  .hashtag {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* 印刷樣式 */
+@media print {
+  .board-container {
+    padding: 0;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: none;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #000;
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+
+  .board-grid {
+    display: block;
+    columns: 3;
+    column-gap: 20px;
+  }
+}
