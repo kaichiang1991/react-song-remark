@@ -139,15 +139,15 @@ export const BoardGrid = memo<BoardGridProps>(({
       style={{
         backgroundColor: color,
         width: '100%',
+        cursor: dragHandleProps ? 'grab' : 'default',
       }}
+      {...dragHandleProps}
     >
       {/* 看板標題和新增按鈕 */}
       <Group justify="space-between" mb="md">
         <Title
           order={3}
           size="h4"
-          style={{ cursor: dragHandleProps ? 'grab' : 'default' }}
-          {...dragHandleProps}
         >
           {title}
         </Title>
@@ -164,6 +164,7 @@ export const BoardGrid = memo<BoardGridProps>(({
               rightSection={<IconChevronDown size={14} />}
               onClick={() => onAddCard()}
               title="新增卡片 | 長按或 hover 顯示快速選單"
+              onPointerDown={(e) => e.stopPropagation()}
             >
               新增卡片
             </Button>
@@ -181,7 +182,7 @@ export const BoardGrid = memo<BoardGridProps>(({
       </Group>
 
       {/* 卡片網格 */}
-      <Box p={containerPadding}>
+      <Box p={containerPadding} onPointerDown={(e) => e.stopPropagation()}>
         <DndContext
           sensors={sensors}
           collisionDetection={collisionDetection}
