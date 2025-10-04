@@ -13,6 +13,7 @@ import { SUBJECT_OPTIONS } from '../../config/cardOptions';
 interface BoardGridProps {
   boardId: string;
   title: string;
+  boardIndex: number;
   color: string;
   cards: CardType[];
   onEditCard: (card: CardType) => void;
@@ -25,6 +26,7 @@ interface BoardGridProps {
 export const BoardGrid = memo<BoardGridProps>(({
   boardId: _boardId,
   title,
+  boardIndex,
   color,
   cards,
   onEditCard,
@@ -149,7 +151,7 @@ export const BoardGrid = memo<BoardGridProps>(({
           order={3}
           size="h4"
         >
-          {title}
+          {boardIndex + 1}. {title}
         </Title>
         <Box onPointerDown={(e) => e.stopPropagation()}>
           <Menu

@@ -42,6 +42,7 @@ export const DraggableBoard = memo<DraggableBoardProps>(({
       <BoardGrid
         boardId={board.id}
         title={board.title}
+        boardIndex={boardIndex}
         color={getBoardColor(boardIndex)}
         cards={board.cards}
         onEditCard={onEditCard}
