@@ -27,7 +27,7 @@ export const CardForm: React.FC<CardFormProps> = ({
   onClose,
   onSubmit,
   initialData,
-  title = '新增卡片',
+  title = '新增段落',
 }) => {
   const [formData, setFormData] = useState<CardFormData>({
     subject: '',
@@ -168,7 +168,7 @@ export const CardForm: React.FC<CardFormProps> = ({
         <Stack gap="md">
           <TextInput
             label="主題"
-            placeholder="輸入卡片主題..."
+            placeholder="輸入段落主題..."
             value={formData.subject}
             onChange={e =>
               setFormData(prev => ({ ...prev, subject: e.target.value }))

@@ -7,7 +7,7 @@ export interface ExportData {
 }
 
 /**
- * 匯出所有看板資料為 JSON 檔案
+ * 匯出所有歌曲資料為 JSON 檔案
  */
 export const exportBoards = (boards: Board[]): void => {
   const data: ExportData = {
@@ -30,7 +30,7 @@ export const exportBoards = (boards: Board[]): void => {
 };
 
 /**
- * 從 JSON 檔案匯入看板資料
+ * 從 JSON 檔案匯入歌曲資料
  */
 export const importBoards = (file: File): Promise<Board[]> => {
   return new Promise((resolve, reject) => {
@@ -76,14 +76,14 @@ export const importBoards = (file: File): Promise<Board[]> => {
  * 匯出為 Markdown 格式
  */
 export const exportAsMarkdown = (boards: Board[]): void => {
-  let markdown = `# Song Remark 看板\n\n`;
+  let markdown = `# Song Remark 歌曲\n\n`;
   markdown += `匯出時間: ${new Date().toLocaleString('zh-TW')}\n\n---\n\n`;
 
   boards.forEach((board, index) => {
     markdown += `## ${index + 1}. ${board.title}\n\n`;
 
     if (board.cards.length === 0) {
-      markdown += `*此看板尚無卡片*\n\n`;
+      markdown += `*此歌曲尚無段落*\n\n`;
     } else {
       board.cards.forEach((card, cardIndex) => {
         markdown += `### ${cardIndex + 1}. ${card.subject}\n\n`;

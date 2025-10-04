@@ -143,7 +143,7 @@ export const BoardGrid = memo<BoardGridProps>(({
       }}
       {...dragHandleProps}
     >
-      {/* 看板標題和新增按鈕 */}
+      {/* 歌曲標題和新增按鈕 */}
       <Group justify="space-between" mb="md">
         <Title
           order={3}
@@ -151,37 +151,38 @@ export const BoardGrid = memo<BoardGridProps>(({
         >
           {title}
         </Title>
-        <Menu
-          trigger="hover"
-          openDelay={500}
-          closeDelay={200}
-          position="bottom-end"
-        >
-          <Menu.Target>
-            <Button
-              size="xs"
-              leftSection={<IconPlus size={16} />}
-              rightSection={<IconChevronDown size={14} />}
-              onClick={() => onAddCard()}
-              title="新增卡片 | 長按或 hover 顯示快速選單"
-              onPointerDown={(e) => e.stopPropagation()}
-            >
-              新增卡片
-            </Button>
-          </Menu.Target>
+        <Box onPointerDown={(e) => e.stopPropagation()}>
+          <Menu
+            trigger="hover"
+            openDelay={500}
+            closeDelay={200}
+            position="bottom-end"
+          >
+            <Menu.Target>
+              <Button
+                size="xs"
+                leftSection={<IconPlus size={16} />}
+                rightSection={<IconChevronDown size={14} />}
+                onClick={() => onAddCard()}
+                title="新增段落 | 長按或 hover 顯示快速選單"
+              >
+                新增段落
+              </Button>
+            </Menu.Target>
 
-          <Menu.Dropdown>
-            <Menu.Label>快速新增</Menu.Label>
-            {SUBJECT_OPTIONS.map((subject) => (
-              <Menu.Item key={subject} onClick={() => onAddCard(subject)}>
-                {subject}
-              </Menu.Item>
-            ))}
-          </Menu.Dropdown>
-        </Menu>
+            <Menu.Dropdown>
+              <Menu.Label>快速新增</Menu.Label>
+              {SUBJECT_OPTIONS.map((subject) => (
+                <Menu.Item key={subject} onClick={() => onAddCard(subject)}>
+                  {subject}
+                </Menu.Item>
+              ))}
+            </Menu.Dropdown>
+          </Menu>
+        </Box>
       </Group>
 
-      {/* 卡片網格 */}
+      {/* 段落網格 */}
       <Box p={containerPadding} onPointerDown={(e) => e.stopPropagation()}>
         <DndContext
           sensors={sensors}

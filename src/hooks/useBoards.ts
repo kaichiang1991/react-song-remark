@@ -6,7 +6,7 @@ export function useBoards() {
   const [boards, setBoards] = useState<Board[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // 從 localStorage 載入看板資料
+  // 從 localStorage 載入歌曲資料
   useEffect(() => {
     const stored = localStorage.getItem(LOCAL_STORAGE_KEYS.BOARDS);
     if (stored) {
@@ -31,14 +31,14 @@ export function useBoards() {
     setIsLoaded(true);
   }, []);
 
-  // 儲存看板資料到 localStorage (只在載入完成後才執行)
+  // 儲存歌曲資料到 localStorage (只在載入完成後才執行)
   useEffect(() => {
     if (isLoaded) {
       localStorage.setItem(LOCAL_STORAGE_KEYS.BOARDS, JSON.stringify(boards));
     }
   }, [boards, isLoaded]);
 
-  // 新增看板
+  // 新增歌曲
   const addBoard = (data: BoardFormData) => {
     setBoards(prev => {
       const newBoard: Board = {
@@ -52,7 +52,7 @@ export function useBoards() {
     });
   };
 
-  // 更新看板
+  // 更新歌曲
   const updateBoard = (boardId: string, data: Partial<BoardFormData>) => {
     setBoards(prev =>
       prev.map(board =>
@@ -63,17 +63,17 @@ export function useBoards() {
     );
   };
 
-  // 刪除看板
+  // 刪除歌曲
   const deleteBoard = (boardId: string) => {
     setBoards(prev => prev.filter(board => board.id !== boardId));
   };
 
-  // 重新排序看板(不需要更新顏色,顏色由 BoardGrid 根據 index 動態決定)
+  // 重新排序歌曲(不需要更新顏色,顏色由 BoardGrid 根據 index 動態決定)
   const reorderBoards = (newBoards: Board[]) => {
     setBoards(newBoards);
   };
 
-  // 新增卡片到指定看板
+  // 新增段落到指定歌曲
   const addCardToBoard = (boardId: string, cardData: CardFormData) => {
     const newCard: Card = {
       id: `card-${Date.now()}-${Math.random().toString(36).substring(2, 11)}`,
@@ -97,7 +97,7 @@ export function useBoards() {
     );
   };
 
-  // 更新指定看板的卡片
+  // 更新指定歌曲的段落
   const updateCardInBoard = (
     boardId: string,
     cardId: string,
@@ -120,7 +120,7 @@ export function useBoards() {
     );
   };
 
-  // 刪除指定看板的卡片
+  // 刪除指定歌曲的段落
   const deleteCardFromBoard = (boardId: string, cardId: string) => {
     setBoards(prev =>
       prev.map(board =>
@@ -135,7 +135,7 @@ export function useBoards() {
     );
   };
 
-  // 重新排序指定看板的卡片
+  // 重新排序指定歌曲的段落
   const reorderCardsInBoard = (boardId: string, newCards: Card[]) => {
     setBoards(prev =>
       prev.map(board =>
@@ -150,7 +150,7 @@ export function useBoards() {
     );
   };
 
-  // 匯入看板資料
+  // 匯入歌曲資料
   const importBoards = (importedBoards: Board[]) => {
     setBoards(importedBoards);
   };

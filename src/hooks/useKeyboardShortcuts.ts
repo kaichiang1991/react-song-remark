@@ -23,7 +23,7 @@ export const useKeyboardShortcuts = ({
         event.target instanceof HTMLTextAreaElement ||
         (event.target as HTMLElement)?.contentEditable === 'true';
 
-      // Ctrl+N 或 Cmd+N 新增卡片
+      // Ctrl+N 或 Cmd+N 新增段落
       if ((event.ctrlKey || event.metaKey) && event.key === 'n') {
         event.preventDefault();
         onAddCard?.();

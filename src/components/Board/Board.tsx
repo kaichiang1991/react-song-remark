@@ -13,7 +13,7 @@ interface BoardProps {
   title?: string;
 }
 
-export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) => {
+export const Board: React.FC<BoardProps> = ({ title = 'Song Remark' }) => {
   const {
     boards,
     addBoard,
@@ -31,7 +31,7 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
   const [currentBoardId, setCurrentBoardId] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // 處理新增看板
+  // 處理新增歌曲
   const handleAddBoard = () => {
     setBoardFormOpened(true);
   };
@@ -40,12 +40,12 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
     addBoard(data);
   };
 
-  // 處理新增卡片
+  // 處理新增段落
   const handleAddCard = (boardId: string, presetSubject?: string) => {
     setCurrentBoardId(boardId);
     setEditingCard(undefined);
 
-    // 如果有預設主題,創建一個臨時的編輯卡片物件
+    // 如果有預設主題,創建一個臨時的編輯段落物件
     if (presetSubject) {
       const tempCard: CardType = {
         id: '',
@@ -61,7 +61,7 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
     setCardFormOpened(true);
   };
 
-  // 處理編輯卡片
+  // 處理編輯段落
   const handleEditCard = (boardId: string, card: CardType) => {
     setCurrentBoardId(boardId);
     setEditingCard(card);
@@ -70,17 +70,17 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
 
   const handleCardFormSubmit = (data: CardFormData) => {
     if (editingCard && editingCard.id) {
-      // 編輯現有卡片
+      // 編輯現有段落
       updateCardInBoard(currentBoardId, editingCard.id, data);
     } else {
-      // 新增卡片
+      // 新增段落
       addCardToBoard(currentBoardId, data);
     }
   };
 
-  // 處理刪除卡片
+  // 處理刪除段落
   const handleDeleteCard = (boardId: string, cardId: string) => {
-    const confirmed = window.confirm('確定要刪除這張卡片嗎？');
+    const confirmed = window.confirm('確定要刪除這個段落嗎？');
     if (confirmed) {
       deleteCardFromBoard(boardId, cardId);
     }
@@ -113,7 +113,7 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
     try {
       const importedBoards = await importBoardsUtil(file);
       const confirmed = window.confirm(
-        `即將匯入 ${importedBoards.length} 個看板,這將會覆蓋目前的所有資料。確定要繼續嗎？`
+        `即將匯入 ${importedBoards.length} 首歌曲,這將會覆蓋目前的所有資料。確定要繼續嗎？`
       );
 
       if (confirmed) {
@@ -152,7 +152,7 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
               {title}
             </Title>
             <Text c="dimmed" size="sm">
-              {boards.length} 個看板，共 {boards.reduce((sum, board) => sum + board.cards.length, 0)} 張卡片
+              {boards.length} 首歌曲，共 {boards.reduce((sum, board) => sum + board.cards.length, 0)} 個筆記
             </Text>
           </Stack>
 
@@ -189,10 +189,10 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
         {isEmpty ? (
           <Stack align="center" gap="md" py="xl">
             <Text size="lg" c="dimmed" ta="center">
-              還沒有任何看板
+              還沒有任何歌曲
             </Text>
             <Text size="sm" c="dimmed" ta="center">
-              點擊下方的「新增看板」按鈕來建立第一個看板
+              點擊下方的「新增歌曲」按鈕來建立第一首歌曲
             </Text>
             <Button
               leftSection={<IconPlus size={16} />}
@@ -200,7 +200,7 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
               variant="light"
               size="lg"
             >
-              建立第一個看板
+              建立第一首歌曲
             </Button>
           </Stack>
         ) : (
@@ -221,7 +221,7 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
           onClose={handleCloseCardForm}
           onSubmit={handleCardFormSubmit}
           initialData={editingCard}
-          title={editingCard ? '編輯卡片' : '新增卡片'}
+          title={editingCard ? '編輯段落' : '新增段落'}
         />
 
         {/* Board Form Modal */}
@@ -229,7 +229,7 @@ export const Board: React.FC<BoardProps> = ({ title = '我的看板系統' }) =>
           opened={boardFormOpened}
           onClose={handleCloseBoardForm}
           onSubmit={handleBoardFormSubmit}
-          title="新增看板"
+          title="新增歌曲"
         />
       </Stack>
     </Box>

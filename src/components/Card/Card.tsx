@@ -58,7 +58,7 @@ export const Card = memo<CardProps>(({
             right: 8,
             zIndex: 1,
           }}
-          aria-label="刪除卡片"
+          aria-label="刪除段落"
         >
           <IconX size={16} />
         </ActionIcon>

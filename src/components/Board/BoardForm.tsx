@@ -21,7 +21,7 @@ export const BoardForm: React.FC<BoardFormProps> = ({
   onClose,
   onSubmit,
   initialData,
-  title = '新增看板',
+  title = '新增歌曲',
 }) => {
   const [formData, setFormData] = useState<BoardFormData>({
     title: '',
@@ -48,7 +48,7 @@ export const BoardForm: React.FC<BoardFormProps> = ({
     const newErrors: typeof errors = {};
 
     if (!formData.title.trim()) {
-      newErrors.title = '看板標題為必填欄位';
+      newErrors.title = '歌曲標題為必填欄位';
     }
 
     setErrors(newErrors);
@@ -83,8 +83,8 @@ export const BoardForm: React.FC<BoardFormProps> = ({
       <form onSubmit={handleSubmit}>
         <Stack gap="md">
           <TextInput
-            label="看板標題"
-            placeholder="輸入看板標題..."
+            label="歌曲標題"
+            placeholder="輸入歌曲標題..."
             value={formData.title}
             onChange={e =>
               setFormData(prev => ({ ...prev, title: e.target.value }))

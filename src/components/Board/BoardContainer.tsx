@@ -70,18 +70,18 @@ export const BoardContainer = memo<BoardContainerProps>(({
 
   return (
     <Box>
-      {/* 新增看板按鈕 */}
+      {/* 新增歌曲按鈕 */}
       <Group justify="flex-end" mb="xl" p="md">
         <Button
           leftSection={<IconPlus size={20} />}
           onClick={onAddBoard}
           size="md"
         >
-          新增看板
+          新增歌曲
         </Button>
       </Group>
 
-      {/* 看板容器 - 垂直排列 */}
+      {/* 歌曲容器 - 垂直排列 */}
       <DndContext
         sensors={sensors}
         collisionDetection={closestCenter}
@@ -112,7 +112,7 @@ export const BoardContainer = memo<BoardContainerProps>(({
         </SortableContext>
 
         <DragOverlay>
-          {/* 拖曳中的看板預覽 */}
+          {/* 拖曳中的歌曲預覽 */}
           {null}
         </DragOverlay>
       </DndContext>
