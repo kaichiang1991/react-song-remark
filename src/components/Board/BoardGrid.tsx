@@ -1,6 +1,6 @@
 import { useMemo, memo, type ReactElement } from 'react';
-import { Box, Title, Button, Group, Paper, Menu } from '@mantine/core';
-import { IconPlus, IconChevronDown } from '@tabler/icons-react';
+import { Box, Title, Button, Group, Paper, Menu, ActionIcon } from '@mantine/core';
+import { IconPlus, IconChevronDown, IconTrash } from '@tabler/icons-react';
 import { useViewportSize } from '@mantine/hooks';
 import { DraggableCard, Card } from '../Card';
 import { CardConnector } from './CardConnector';
@@ -18,6 +18,7 @@ interface BoardGridProps {
   cards: CardType[];
   onEditCard: (card: CardType) => void;
   onDeleteCard: (cardId: string) => void;
+  onDeleteBoard: () => void;
   onReorderCards: (newCards: CardType[]) => void;
   onAddCard: (presetSubject?: string) => void;
   dragHandleProps?: Record<string, unknown>;
@@ -31,6 +32,7 @@ export const BoardGrid = memo<BoardGridProps>(({
   cards,
   onEditCard,
   onDeleteCard,
+  onDeleteBoard,
   onReorderCards,
   onAddCard,
   dragHandleProps,
@@ -153,7 +155,7 @@ export const BoardGrid = memo<BoardGridProps>(({
         >
           {boardIndex + 1}. {title}
         </Title>
-        <Box onPointerDown={(e) => e.stopPropagation()}>
+        <Group gap="xs" onPointerDown={(e) => e.stopPropagation()}>
           <Menu
             trigger="hover"
             openDelay={500}
@@ -181,7 +183,21 @@ export const BoardGrid = memo<BoardGridProps>(({
               ))}
             </Menu.Dropdown>
           </Menu>
-        </Box>
+          <ActionIcon
+            variant="light"
+            color="red"
+            size="lg"
+            onClick={() => {
+              const confirmed = window.confirm(`確定要刪除「${title}」這首歌曲嗎？此操作無法復原。`);
+              if (confirmed) {
+                onDeleteBoard();
+              }
+            }}
+            title="刪除歌曲"
+          >
+            <IconTrash size={18} />
+          </ActionIcon>
+        </Group>
       </Group>
 
       {/* 段落網格 */}

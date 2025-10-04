@@ -10,6 +10,7 @@ interface DraggableBoardProps {
   boardIndex: number;
   onEditCard: (card: CardType) => void;
   onDeleteCard: (cardId: string) => void;
+  onDeleteBoard: () => void;
   onReorderCards: (newCards: CardType[]) => void;
   onAddCard: (presetSubject?: string) => void;
 }
@@ -19,6 +20,7 @@ export const DraggableBoard = memo<DraggableBoardProps>(({
   boardIndex,
   onEditCard,
   onDeleteCard,
+  onDeleteBoard,
   onReorderCards,
   onAddCard,
 }) => {
@@ -47,6 +49,7 @@ export const DraggableBoard = memo<DraggableBoardProps>(({
         cards={board.cards}
         onEditCard={onEditCard}
         onDeleteCard={onDeleteCard}
+        onDeleteBoard={onDeleteBoard}
         onReorderCards={onReorderCards}
         onAddCard={onAddCard}
         dragHandleProps={listeners}

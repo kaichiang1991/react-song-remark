@@ -155,6 +155,11 @@ export function useBoards() {
     setBoards(importedBoards);
   };
 
+  // 清空所有歌曲
+  const clearAllBoards = () => {
+    setBoards([]);
+  };
+
   return {
     boards,
     addBoard,
@@ -166,5 +171,6 @@ export function useBoards() {
     deleteCardFromBoard,
     reorderCardsInBoard,
     importBoards,
+    clearAllBoards,
   };
 }

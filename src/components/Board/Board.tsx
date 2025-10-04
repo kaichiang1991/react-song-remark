@@ -23,6 +23,8 @@ export const Board: React.FC<BoardProps> = ({ title = 'Song Remark' }) => {
     deleteCardFromBoard,
     reorderCardsInBoard,
     importBoards: importBoardsToHook,
+    deleteBoard,
+    clearAllBoards,
   } = useBoards();
 
   const [cardFormOpened, setCardFormOpened] = useState(false);
@@ -208,6 +210,8 @@ export const Board: React.FC<BoardProps> = ({ title = 'Song Remark' }) => {
             boards={boards}
             onReorderBoards={reorderBoards}
             onAddBoard={handleAddBoard}
+            onDeleteBoard={deleteBoard}
+            onClearAllBoards={clearAllBoards}
             onEditCard={handleEditCard}
             onDeleteCard={handleDeleteCard}
             onReorderCards={reorderCardsInBoard}

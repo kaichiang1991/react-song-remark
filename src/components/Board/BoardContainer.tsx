@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
 import { Box, Button, Group } from '@mantine/core';
-import { IconPlus } from '@tabler/icons-react';
+import { IconPlus, IconTrash } from '@tabler/icons-react';
 import {
   DndContext,
   DragOverlay,
@@ -23,6 +23,8 @@ interface BoardContainerProps {
   boards: Board[];
   onReorderBoards: (newBoards: Board[]) => void;
   onAddBoard: () => void;
+  onDeleteBoard: (boardId: string) => void;
+  onClearAllBoards: () => void;
   onEditCard: (boardId: string, card: CardType) => void;
   onDeleteCard: (boardId: string, cardId: string) => void;
   onReorderCards: (boardId: string, newCards: CardType[]) => void;
@@ -33,6 +35,8 @@ export const BoardContainer = memo<BoardContainerProps>(({
   boards,
   onReorderBoards,
   onAddBoard,
+  onDeleteBoard,
+  onClearAllBoards,
   onEditCard,
   onDeleteCard,
   onReorderCards,
@@ -68,10 +72,28 @@ export const BoardContainer = memo<BoardContainerProps>(({
     onReorderBoards(newBoards);
   };
 
+  const handleClearAll = () => {
+    const confirmed = window.confirm(
+      `確定要刪除所有歌曲嗎？目前共有 ${boards.length} 首歌曲，此操作無法復原。`
+    );
+    if (confirmed) {
+      onClearAllBoards();
+    }
+  };
+
   return (
     <Box>
       {/* 新增歌曲按鈕 */}
       <Group justify="flex-end" mb="xl" p="md">
+        <Button
+          variant="light"
+          color="red"
+          leftSection={<IconTrash size={20} />}
+          onClick={handleClearAll}
+          size="md"
+        >
+          刪除所有歌曲
+        </Button>
         <Button
           leftSection={<IconPlus size={20} />}
           onClick={onAddBoard}
@@ -104,6 +126,7 @@ export const BoardContainer = memo<BoardContainerProps>(({
                 boardIndex={index}
                 onEditCard={(card) => onEditCard(board.id, card)}
                 onDeleteCard={(cardId) => onDeleteCard(board.id, cardId)}
+                onDeleteBoard={() => onDeleteBoard(board.id)}
                 onReorderCards={(newCards) => onReorderCards(board.id, newCards)}
                 onAddCard={(presetSubject) => onAddCard(board.id, presetSubject)}
               />
